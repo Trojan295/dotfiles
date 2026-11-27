@@ -15,12 +15,13 @@ live in profiles and are installed only when a profile is selected.
 - **Productivity**: direnv, atuin history, zoxide `cd`, fzf/fzf-tab, eza, fnm (node, lazy)
 - **Personal-only**: flutter, Android SDK, Dart, Elixir — gated by the `personal` profile
 - **Editor**: Neovim with [LazyVim](https://github.com/Trojan295/LazyVim) (kanagawa theme) — separate repo, cloned/pulled into `~/.config/nvim` by `applyconf.sh`
+- **AI agent**: [pi](https://github.com/earendil-works/pi) — `~/.pi/agent` settings, agents, extensions, prompts (auth, sessions and npm packages stay local)
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `common/` | Configs for every setup (ghostty, tmux, zsh, fish, starship, git) |
+| `common/` | Configs for every setup (ghostty, tmux, zsh, fish, starship, git, pi) |
 | `profiles/work/` | Work profile (macOS): setup script, work-only gitconfig |
 | `profiles/personal/` | Personal profile (CachyOS): pacman setup script |
 | `servers/` | Remote server configs (not deployed by applyconf) |
@@ -116,7 +117,7 @@ The scripts are copy-based (no symlinks).
 
 - `~/.zshrc.local` — machine-local zsh overrides (sourced last by `~/.zshrc`)
 - `~/.config/dotfiles/profile` — the active profile
-- Secrets: `~/.envs`, `~/.gitlab_token`, `~/.castai-*`, cloud credentials → keep out of git
+- Secrets: `~/.envs`, `~/.gitlab_token`, `~/.castai-*`, cloud credentials, `~/.pi/agent/auth.json`, `~/.pi/agent/models-store.json` → keep out of git
 
 ## Notes
 

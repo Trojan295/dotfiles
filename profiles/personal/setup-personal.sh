@@ -46,7 +46,6 @@ pacman_install() {
 install_base() {
   print_header "Installing BASE packages"
   local packages=(
-    zsh
     fish
     starship
     tmux
@@ -58,7 +57,6 @@ install_base() {
     curl
     wget
     eza
-    atuin
     lazygit
     direnv
   )
@@ -83,6 +81,8 @@ install_devtools() {
     kind
     aws-cli-v2
     fnm
+    jq
+    fx
   )
   pacman_install "${packages[@]}"
   print_success "Dev tools installed"
@@ -94,21 +94,14 @@ install_fonts() {
   print_success "Fonts installed"
 }
 
-install_extras() {
-  print_header "Installing EXTRAS"
-  pacman_install opencode
-  print_success "Extras installed"
-}
-
 show_menu() {
   echo ""
   print_header "Select packages to install"
   echo ""
-  echo "  1) [${base:- }] BASE      - zsh, fish, starship, tmux, fzf, zoxide, git, delta, eza, atuin, lazygit, direnv..."
+  echo "  1) [${base:- }] BASE      - fish, starship, tmux, fzf, zoxide, git, delta, eza, lazygit, direnv..."
   echo "  2) [${desktop:- }] DESKTOP   - ghostty"
-  echo "  3) [${devtools:- }] DEV TOOLS - go, neovim, kubectl, kubectx, k9s, helm, kind, aws-cli, fnm"
+  echo "  3) [${devtools:- }] DEV TOOLS - go, neovim, kubectl, kubectx, k9s, helm, kind, aws-cli, fnm, jq, fx"
   echo "  4) [${fonts:- }] FONTS     - ttf-jetbrains-mono-nerd"
-  echo "  5) [${extras:- }] EXTRAS    - opencode"
   echo ""
   echo "  a) Install ALL"
   echo "  q) Quit"
@@ -129,7 +122,6 @@ main() {
   desktop=""
   devtools=""
   fonts=""
-  extras=""
 
   while true; do
     show_menu
@@ -140,13 +132,11 @@ main() {
     2) toggle desktop ;;
     3) toggle devtools ;;
     4) toggle fonts ;;
-    5) toggle extras ;;
     a | A)
       base="x"
       desktop="x"
       devtools="x"
       fonts="x"
-      extras="x"
       ;;
     q | Q) exit 0 ;;
     *)
@@ -159,7 +149,7 @@ main() {
       show_menu
     fi
 
-    if [[ "$base" == "x" ]] || [[ "$desktop" == "x" ]] || [[ "$devtools" == "x" ]] || [[ "$fonts" == "x" ]] || [[ "$extras" == "x" ]]; then
+    if [[ "$base" == "x" ]] || [[ "$desktop" == "x" ]] || [[ "$devtools" == "x" ]] || [[ "$fonts" == "x" ]]; then
       read -p "Ready to install? [y/n]: " confirm_choice
       case $confirm_choice in
       y | Y) break ;;
@@ -172,7 +162,6 @@ main() {
   if [[ "$desktop" == "x" ]]; then install_desktop; fi
   if [[ "$devtools" == "x" ]]; then install_devtools; fi
   if [[ "$fonts" == "x" ]]; then install_fonts; fi
-  if [[ "$extras" == "x" ]]; then install_extras; fi
 
   print_header "Installation complete!"
   print_success "Done!"

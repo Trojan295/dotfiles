@@ -194,8 +194,6 @@ if [[ "$DOTFILES_PROFILE" == "personal" ]] && [[ -f "$HOME/.config/.dart-cli-com
   source "$HOME/.config/.dart-cli-completion/zsh-config.zsh"
 fi
 
-# opencode
-[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
 
 # Machine-local overrides and secrets — keep this file out of the dotfiles repo.
 if [[ -f "$HOME/.zshrc.local" ]]; then

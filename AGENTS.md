@@ -9,7 +9,7 @@ Owner: Damian Czaja.
 - `applyconf.sh` and `saveconf.sh` deploy `common/` first, then the active profile on top (no OS detection)
 - Manifests: `files.common`, `files.profile-<name>` — update when adding new config paths; lines starting with `#` are ignored
 - Setup scripts: `profiles/work/setup-work.sh` (brew); `profiles/personal/setup-personal.sh` (pacman)
-- Never commit secrets or credentials — `.zshrc.local`, `~/.envs`, `~/.gitlab_token`, `~/.castai-*` and other key files are machine-local, stay out of the repo
+- Never commit secrets or credentials — `.zshrc.local`, `~/.envs`, `~/.gitlab_token`, `~/.castai-*`, `~/.pi/agent/auth.json`, `~/.pi/agent/models-store.json` and other key files are machine-local, stay out of the repo
 - Never add comments to config files unless explicitly requested
 - Keep changes minimal and targeted — follow existing patterns in each file
 
@@ -26,7 +26,7 @@ Owner: Damian Czaja.
 ## Directory Structure
 
 ```
-common/          # All machines: ghostty, tmux, zsh, git
+common/          # All machines: ghostty, tmux, zsh, fish, starship, git, pi (~/.pi/agent)
 profiles/        # Per-device: work/ (macOS), personal/ (Linux) — setup scripts + profile files
 servers/         # Remote server configs (p10k, zsh) — not deployed by applyconf
 scripts/         # Shared scripts (setup-server-zsh.sh)

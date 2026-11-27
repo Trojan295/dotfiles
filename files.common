@@ -8,3 +8,7 @@
 .config/starship.toml
 .config/fish/fish_plugins
 .config/fish/conf.d/kubectl.fish
+.pi/agent/settings.json
+.pi/agent/agents
+.pi/agent/extensions
+.pi/agent/prompts
